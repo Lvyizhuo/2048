@@ -1,4 +1,8 @@
-<view class="game-container">
+<view wx:if="{{showStartPage}}" class="start-page">
+  <view class="start-title">欢迎来到 2048 微信小游戏</view>
+  <button class="start-btn" bindtap="startGame">开始游戏</button>
+</view>
+<view wx:else class="game-container">
   <view class="score-board">
     <view class="score-item">
       <text class="score-label">当前分数</text>
@@ -9,22 +13,20 @@
       <text class="score-value">{{bestScore}}</text>
     </view>
   </view>
-
-  <view class="game-grid" bindtouchstart="touchStart" bindtouchend="touchEnd">
-    <block wx:for="{{grid}}" wx:key="index">
-      <block wx:for="{{item}}" wx:key="index">
-        <view class="grid-cell {{item > 0 ? 'tile tile-' + item : ''}}">
-          {{item > 0 ? item : ''}}
-        </view>
+  <view class="game-grid" catchtouchstart="touchStart" catchtouchmove="touchMove" catchtouchend="touchEnd">
+    <view class="game-grid-content">
+      <block wx:for="{{grid}}" wx:key="index">
+        <block wx:for="{{item}}" wx:key="item.id">
+          <view class="grid-cell {{item.value > 0 ? 'tile tile-' + item.value : ''}} {{item.aniClass}}" style="{{item.style || ''}}">
+            {{item.value > 0 ? item.value : ''}}
+          </view>
+        </block>
       </block>
-    </block>
+    </view>
   </view>
-
   <view class="controls">
     <button class="restart-btn" bindtap="handleRestart">重新开始</button>
   </view>
-
-  <!-- 游戏结束覆盖层 -->
   <view wx:if="{{gameOver}}" class="game-overlay">
     <view class="overlay-content">
       <view class="overlay-title">游戏结束！</view>
